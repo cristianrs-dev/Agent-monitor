@@ -1,0 +1,19 @@
+{
+  "name": "monitor-agent",
+  "version": "1.0.0",
+  "description": "agente de monitoramento",
+  "license": "ISC",
+  "author": "dti",
+  "type": "commonjs",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "axios": "^1.18.1",
+    "dotenv": "^16.6.1",
+    "os-utils": "^0.0.14",
+    "socket.io-client": "^4.8.3",
+    "systeminformation": "^5.33.0"
+  }
+}

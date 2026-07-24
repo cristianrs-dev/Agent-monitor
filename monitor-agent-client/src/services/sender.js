@@ -1,61 +1,26 @@
+// src/services/sender.js
 const io = require('socket.io-client');
-const os = require('os')
 const statusModel = require('../models/statusModel');
 
-const socket = io(process.env.SERVER);
-/*
-async function buildStatus(){
+require('dotenv').config();
 
-    return await statusModel();
+const SERVER = process.env.SERVER || 'http://localhost:3000';
+const socket = io(SERVER, { autoConnect: true });
 
-}
-
-function send(data){
-
-    socket.emit("heartbeat",data);
-
-}
-
-module.exports = {
-
-    buildStatus,
-    send
-
-}*/
-
-function getIp() {
-    const interfaces = os.networkInterfaces();
-
-    for (const nome in interfaces) {
-        for (const iface of interfaces[nome]) {
-
-            // Ignora IPv6 e localhost
-            if (iface.family === 'IPv4' && !iface.internal) {
-                return iface.address;
-            }
-        }
-    }
-
-    return 'IP não encontrado';
+function send(data) {
+  if (!socket.connected) {
+    // tenta conectar (socket.io reconecta automaticamente, mas só pra garantir)
+    socket.connect();
+  }
+  socket.emit('heartbeat', data);
 }
 
 async function buildStatus() {
-    return {
-        hostname: os.hostname(),
-        ip:getIp(),
-        plataforma: os.platform(),
-        arquitetura: os.arch(),
-        uptime: os.uptime(),
-        memoria: {
-            total: os.totalmem(),
-            livre: os.freemem()
-        },
-        cpus: os.cpus().length,
-        carga: os.loadavg(),
-        dataHora: new Date().toLocaleString()
-    };
+  // statusModel retorna um objeto com as infos do sistema
+  return await statusModel();
 }
 
 module.exports = {
-    buildStatus
+  buildStatus,
+  send
 };

@@ -1,24 +1,50 @@
 const { Server } = require('socket.io');
-
 const dashboard = require('../dashboard/dashboardService');
 
-function websocket(server){
+const agents = {};
 
-    const io = new Server(server,{
-        cors:{
-            origin:'*'
+function websocket(server) {
+
+    const io = new Server(server, {
+        cors: {
+            origin: '*'
         }
     });
 
-    io.on('connection',(socket)=>{
+    io.on('connection', (socket) => {
 
-        console.log('Dashboard conectado.');
+        console.log(`Agente conectado: ${socket.id}`);
 
-        socket.emit('computadores',dashboard.getAll());
+        socket.on('heartbeat', (data) => {
 
-        socket.on('disconnect',()=>{
+            agents[data.hostname] = {
+                socketId: socket.id,
+                lastSeen: new Date(),
+                ...data
+            };
 
-            console.log('Dashboard desconectado.');
+            console.clear();
+
+            console.log("======= AGENTES ONLINE =======\n");
+
+            console.table(
+                Object.values(agents).map(agent => ({
+                    Hostname: agent.hostname,
+                    IP: agent.ip,
+                    Sistema: agent.platform,
+                    Memoria: agent.memory,
+                    ÚltimoHeartbeat: agent.lastSeen.toLocaleTimeString()
+                }))
+            );
+
+            // Envia os dados para o dashboard
+            io.emit('computadores', Object.values(agents));
+
+        });
+
+        socket.on('disconnect', () => {
+
+            console.log(`Agente desconectado: ${socket.id}`);
 
         });
 

@@ -48,13 +48,9 @@ function getAll(){
 
             status="online";
 
-        }else if(segundos > 30){
-
-            status="offline";
-
         }else{
 
-            status="travado";
+            status="offline";
 
         }
 

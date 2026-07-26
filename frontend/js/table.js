@@ -27,7 +27,7 @@ export function renderTable(data){
             <td>${panel.setor}</td>
             <td>${panel.painel}</td>
             <td>${panel.ip}</td>
-            <td>${panel.heartbeat}</td>
+            <td>${panel.heartbeat.data}</td>
 
         `;
 

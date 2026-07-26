@@ -1,7 +1,8 @@
 const { Server } = require('socket.io');
 const dashboard = require('../dashboard/dashboardService');
 
-const agents = {};
+//const agents = {};
+
 
 function websocket(server) {
 
@@ -17,28 +18,44 @@ function websocket(server) {
 
         socket.on('heartbeat', (data) => {
 
-            agents[data.hostname] = {
+           /* agents[data.hostname] = {
                 socketId: socket.id,
                 lastSeen: new Date(),
                 ...data
-            };
+            };*/
+            dashboard.update({
+    ...data,
+    lastSeen:new Date()
+});
 
             console.clear();
 
             console.log("======= AGENTES ONLINE =======\n");
-
+            
             console.table(
-                Object.values(agents).map(agent => ({
+              /*  Object.values(agents).map(agent => ({
                     Hostname: agent.hostname,
                     IP: agent.ip,
                     Sistema: agent.platform,
                     Memoria: agent.memory,
                     ÚltimoHeartbeat: agent.lastSeen.toLocaleTimeString()
-                }))
+                }*/ 
+               
+               dashboard.getAll().map(agent => ({
+        Hostname: agent.hostname,
+        IP: agent.ip,
+        Sistema: agent.platform,
+        Memoria: agent.memory,
+        setor:process.env.setor,
+        ÚltimoHeartbeat: agent.lastSeen.toLocaleTimeString()
+    }))
             );
 
             // Envia os dados para o dashboard
-            io.emit('computadores', Object.values(agents));
+            io.emit('computadores', /*Object.values(agents)*/
+                dashboard.getAll(),
+                
+            );
 
         });
 

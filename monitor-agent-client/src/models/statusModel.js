@@ -2,30 +2,29 @@
 const os = require('os');
 
 function getIp() {
-  const interfaces = os.networkInterfaces();
-  for (const name in interfaces) {
-    for (const iface of interfaces[name]) {
-      if (iface.family === 'IPv4' && !iface.internal) {
-        return iface.address;
-      }
+    const interfaces = os.networkInterfaces();
+
+    const ips = [];
+
+    for (const nome in interfaces) {
+        for (const net of interfaces[nome]) {
+            if (net.family === 'IPv4' && !net.internal) {
+                ips.push(net.address);
+            }
+        }
     }
-  }
-  return 'IP não encontrado';
+
+    return ips[1] || ips[0] || null;
 }
+
 
 async function statusModel() {
   return {
-    hostname: os.hostname(),
+    setor:process.env.setor,
+    painel:process.env.painel,
     ip: getIp(),
-    plataforma: os.platform(),
-    arquitetura: os.arch(),
+    hostname: os.hostname(),
     uptime: os.uptime(),
-    memoria: {
-      total: os.totalmem(),
-      livre: os.freemem()
-    },
-    cpus: os.cpus().length,
-    carga: os.loadavg(),
     dataHora: new Date().toLocaleString()
   };
 }

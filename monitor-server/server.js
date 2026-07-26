@@ -15,7 +15,8 @@ app.use(cors());
 app.use(express.json());
 
 // Rotas
-app.use(routes);
+
+app.use('/api', routes);
 
 // WebSocket
 websocket(server);

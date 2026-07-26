@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Agent</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Monitor Agent</h1>
+
+        <div id="summary">
+            <span>🟢 Online: <strong id="online">0</strong></span>
+            <span>🟡 Travados: <strong id="warning">0</strong></span>
+            <span>🔴 Offline: <strong id="offline">0</strong></span>
+        </div>
+    </header>
+
+    <main>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Status</th>
+                    <th>Hostname</th>
+                    <th>Setor</th>
+                    <th>Painel</th>
+                    <th>IP</th>
+                    <th>Último Heartbeat</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="table-body"></tbody>
+
+        </table>
+
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+
+</html>

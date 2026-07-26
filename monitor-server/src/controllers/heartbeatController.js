@@ -12,6 +12,15 @@ async function receive(req, res) {
 
 }
 
+async function list(req, res) {
+
+    const panels = heartbeatService.list();
+
+    res.status(200).json(panels);
+
+}
+
 module.exports = {
-    receive
+    receive,
+    list
 };
